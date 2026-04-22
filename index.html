@@ -2,58 +2,21 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WA Profit Point | Official Investment Platform</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Poppins', sans-serif;
-            background: #0A0F1F;
+            background: linear-gradient(135deg, #0A0F1F 0%, #0F1A2E 100%);
             color: #fff;
-            overflow-x: hidden;
+            min-height: 100vh;
         }
-
-        /* Animated Background */
-        .bg-animation {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -2;
-            background: linear-gradient(135deg, #0A0F1F 0%, #0F1A2E 50%, #0A0F1F 100%);
-        }
-
-        .bg-animation::before {
-            content: '';
-            position: absolute;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255,217,102,0.08) 0%, transparent 70%);
-            animation: rotate 20s linear infinite;
-        }
-
-        @keyframes rotate {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 30px;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Premium Navbar */
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 30px; }
+        
+        /* Navbar */
         .navbar {
             display: flex;
             justify-content: space-between;
@@ -61,9 +24,8 @@
             padding: 20px 0;
             flex-wrap: wrap;
             gap: 20px;
-            border-bottom: 1px solid rgba(255,217,102,0.15);
+            border-bottom: 1px solid rgba(255,217,102,0.2);
         }
-
         .logo {
             font-size: 28px;
             font-weight: 800;
@@ -71,403 +33,88 @@
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            display: flex;
-            align-items: center;
-            gap: 10px;
         }
-
-        .logo i {
-            background: linear-gradient(135deg, #FFD966, #FFA500);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            font-size: 32px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 35px;
-        }
-
-        .nav-links a {
-            color: #B0B7C9;
-            text-decoration: none;
-            font-weight: 500;
-            transition: 0.3s;
-            cursor: pointer;
-        }
-
-        .nav-links a:hover, .nav-links a.active {
-            color: #FFD966;
-        }
-
-        .auth-buttons {
-            display: flex;
-            gap: 15px;
-        }
-
+        .nav-links { display: flex; gap: 35px; }
+        .nav-links a { color: #B0B7C9; text-decoration: none; cursor: pointer; transition: 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: #FFD966; }
         .btn {
             padding: 12px 28px;
             border-radius: 50px;
             font-weight: 600;
             border: none;
             cursor: pointer;
-            transition: all 0.3s ease;
-            font-size: 14px;
+            transition: 0.3s;
         }
-
-        .btn-outline {
-            background: transparent;
-            border: 2px solid #FFD966;
-            color: #FFD966;
-        }
-
-        .btn-outline:hover {
-            background: rgba(255,217,102,0.1);
-            transform: translateY(-2px);
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #FFD966, #FFA500);
-            color: #0A0F1F;
-            box-shadow: 0 4px 15px rgba(255,217,102,0.3);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(255,217,102,0.4);
-        }
-
-        /* Hero Section */
-        .hero {
-            text-align: center;
-            padding: 80px 0 60px;
-        }
-
-        .hero h1 {
-            font-size: 56px;
-            font-weight: 800;
-            background: linear-gradient(135deg, #FFFFFF, #FFD966, #FFA500);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            margin-bottom: 20px;
-        }
-
-        .hero p {
-            font-size: 18px;
-            color: #8B93A8;
-            max-width: 700px;
-            margin: 0 auto 30px;
-        }
-
-        .hero-stats {
-            display: flex;
-            justify-content: center;
-            gap: 50px;
-            margin-top: 40px;
-            flex-wrap: wrap;
-        }
-
-        .hero-stat {
-            text-align: center;
-        }
-
-        .hero-stat .number {
-            font-size: 32px;
-            font-weight: 800;
-            color: #FFD966;
-        }
-
-        /* Plans Section */
-        .section-title {
-            text-align: center;
-            font-size: 38px;
-            font-weight: 700;
-            margin: 60px 0 40px;
-        }
-
-        .section-title span {
-            background: linear-gradient(135deg, #FFD966, #FFA500);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        .plans-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-bottom: 60px;
-        }
-
+        .btn-outline { background: transparent; border: 2px solid #FFD966; color: #FFD966; }
+        .btn-primary { background: linear-gradient(135deg, #FFD966, #FFA500); color: #0A0F1F; }
+        .btn-primary:hover, .btn-outline:hover { transform: translateY(-2px); }
+        
+        .hero { text-align: center; padding: 80px 0 60px; }
+        .hero h1 { font-size: 56px; background: linear-gradient(135deg, #FFF, #FFD966, #FFA500); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .section-title { text-align: center; font-size: 38px; margin: 60px 0 40px; }
+        .section-title span { background: linear-gradient(135deg, #FFD966, #FFA500); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        
+        .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 60px; }
         .plan-card {
-            background: rgba(15, 25, 45, 0.8);
+            background: rgba(15,25,45,0.8);
             backdrop-filter: blur(10px);
             border-radius: 24px;
             padding: 30px;
             text-align: center;
-            transition: all 0.3s;
             border: 1px solid rgba(255,217,102,0.2);
             cursor: pointer;
-            position: relative;
-            overflow: hidden;
+            transition: 0.3s;
         }
-
-        .plan-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,217,102,0.1), transparent);
-            transition: left 0.5s;
-        }
-
-        .plan-card:hover::before {
-            left: 100%;
-        }
-
-        .plan-card:hover {
-            transform: translateY(-8px);
-            border-color: #FFD966;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-        }
-
-        .plan-card.selected {
-            border: 2px solid #FFD966;
-            background: rgba(255,217,102,0.1);
-        }
-
-        .plan-icon {
-            font-size: 48px;
-            color: #FFD966;
-            margin-bottom: 20px;
-        }
-
-        .plan-card h3 {
-            font-size: 24px;
-            margin-bottom: 15px;
-        }
-
-        .plan-price {
-            font-size: 38px;
-            font-weight: 800;
-            color: #FFD966;
-            margin: 15px 0;
-        }
-
-        .plan-daily {
-            font-size: 20px;
-            color: #4CAF50;
-            font-weight: 600;
-            margin: 10px 0;
-        }
-
-        .plan-duration {
-            color: #8B93A8;
-            margin: 10px 0;
-        }
-
-        .plan-total {
-            font-weight: 700;
-            background: rgba(255,217,102,0.15);
-            display: inline-block;
-            padding: 8px 20px;
-            border-radius: 50px;
-            margin: 15px 0;
-        }
-
-        /* Dashboard */
-        .dashboard-card {
-            background: rgba(15, 25, 45, 0.8);
+        .plan-card:hover, .plan-card.selected { transform: translateY(-8px); border-color: #FFD966; background: rgba(255,217,102,0.1); }
+        .plan-price { font-size: 38px; font-weight: 800; color: #FFD966; margin: 15px 0; }
+        .plan-daily { font-size: 20px; color: #4CAF50; }
+        
+        .dashboard-card, .referral-section, .transactions-section {
+            background: rgba(15,25,45,0.8);
             backdrop-filter: blur(10px);
             border-radius: 32px;
             padding: 40px;
             margin: 50px 0;
             border: 1px solid rgba(255,217,102,0.2);
         }
-
-        .stats-row {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 25px;
-            margin: 30px 0;
-        }
-
-        .stat-box {
-            background: rgba(0,0,0,0.3);
-            border-radius: 20px;
-            padding: 25px;
-            text-align: center;
-            transition: 0.3s;
-        }
-
-        .stat-box:hover {
-            transform: translateY(-5px);
-            background: rgba(255,217,102,0.1);
-        }
-
-        .stat-value {
-            font-size: 38px;
-            font-weight: 800;
-            color: #FFD966;
-        }
-
-        .action-buttons {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-top: 30px;
-        }
-
-        /* Referral Section */
-        .referral-section {
-            background: linear-gradient(135deg, rgba(255,217,102,0.1), rgba(255,165,0,0.05));
-            border-radius: 32px;
-            padding: 50px;
-            text-align: center;
-            margin: 50px 0;
-        }
-
-        .referral-link-box {
-            background: rgba(0,0,0,0.5);
-            padding: 15px 25px;
-            border-radius: 60px;
-            max-width: 550px;
-            margin: 25px auto;
-            font-family: monospace;
-            font-size: 16px;
-            word-break: break-all;
-            border: 1px solid #FFD966;
-        }
-
-        /* Transactions Table */
-        .transactions-section {
-            background: rgba(15, 25, 45, 0.6);
-            border-radius: 24px;
-            padding: 30px;
-            margin: 40px 0;
-        }
-
-        .transactions-table {
-            width: 100%;
-            overflow-x: auto;
-        }
-
-        .transactions-table table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        .transactions-table th, .transactions-table td {
-            padding: 12px;
-            text-align: left;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .transactions-table th {
-            color: #FFD966;
-        }
-
-        /* Modal */
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.95);
-            backdrop-filter: blur(10px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-            visibility: hidden;
-            opacity: 0;
-            transition: 0.3s;
-        }
-
-        .modal-overlay.active {
-            visibility: visible;
-            opacity: 1;
-        }
-
-        .modal-content {
-            background: #111827;
-            max-width: 500px;
-            width: 90%;
-            padding: 35px;
-            border-radius: 32px;
-            border: 1px solid #FFD966;
-        }
-
-        .modal-content input, .modal-content select {
-            width: 100%;
-            padding: 12px;
-            margin: 10px 0;
-            border-radius: 12px;
-            border: 1px solid #2D3A5E;
-            background: #0F172A;
-            color: white;
-        }
-
+        .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 25px; margin: 30px 0; }
+        .stat-box { background: rgba(0,0,0,0.3); border-radius: 20px; padding: 25px; text-align: center; }
+        .stat-value { font-size: 38px; font-weight: 800; color: #FFD966; }
+        .action-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
+        
+        .referral-link-box { background: #0F172A; padding: 15px; border-radius: 60px; max-width: 550px; margin: 25px auto; font-family: monospace; border: 1px solid #FFD966; }
+        
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        th { color: #FFD966; }
+        
         .toast {
-            position: fixed;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #1E293B;
-            color: #FFD966;
-            padding: 14px 30px;
-            border-radius: 50px;
-            font-weight: 600;
-            z-index: 1100;
-            animation: slideUp 0.3s ease;
-            border: 1px solid #FFD966;
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+            background: #1E293B; color: #FFD966; padding: 14px 30px; border-radius: 50px;
+            z-index: 1100; animation: slideUp 0.3s ease; border: 1px solid #FFD966;
         }
-
-        @keyframes slideUp {
-            from {
-                opacity: 0;
-                bottom: 0;
-            }
-            to {
-                opacity: 1;
-                bottom: 30px;
-            }
+        @keyframes slideUp { from { opacity: 0; bottom: 0; } to { opacity: 1; bottom: 30px; } }
+        
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95); backdrop-filter: blur(10px);
+            display: flex; align-items: center; justify-content: center;
+            z-index: 1000; visibility: hidden; opacity: 0; transition: 0.3s;
         }
-
-        .footer {
-            text-align: center;
-            padding: 40px 0;
-            border-top: 1px solid rgba(255,255,255,0.1);
-            margin-top: 60px;
-            color: #6B7280;
+        .modal-overlay.active { visibility: visible; opacity: 1; }
+        .modal-content {
+            background: #111827; max-width: 500px; width: 90%; padding: 35px;
+            border-radius: 32px; border: 1px solid #FFD966;
         }
-
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 36px; }
-            .section-title { font-size: 28px; }
-            .navbar { flex-direction: column; }
-            .nav-links { gap: 20px; }
-            .container { padding: 0 20px; }
-        }
+        .modal-content input { width: 100%; padding: 12px; margin: 10px 0; border-radius: 12px; border: 1px solid #2D3A5E; background: #0F172A; color: white; }
+        .footer { text-align: center; padding: 40px 0; color: #6B7280; }
+        @media (max-width: 768px) { .hero h1 { font-size: 36px; } .section-title { font-size: 28px; } }
     </style>
 </head>
 <body>
-
-<div class="bg-animation"></div>
-
 <div class="container">
-    <!-- Premium Navbar -->
     <nav class="navbar">
-        <div class="logo">
-            <i class="fas fa-chart-line"></i>
-            <span>WA Profit Point</span>
-        </div>
+        <div class="logo"><i class="fas fa-chart-line"></i> WA Profit Point</div>
         <div class="nav-links">
             <a data-nav="home" class="active">Home</a>
             <a data-nav="plans">Plans</a>
@@ -482,476 +129,171 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section id="homeSection">
-        <div class="hero">
-            <h1>Start Earning 9% Daily Returns</h1>
-            <p>WA Profit Point offers premium investment plans with guaranteed daily returns. Withdraw anytime, anywhere.</p>
-            <button class="btn btn-primary" id="heroCta" style="padding: 15px 40px; font-size: 16px;">Get Started Now</button>
-            <div class="hero-stats">
-                <div class="hero-stat"><div class="number">10,000+</div><div>Active Investors</div></div>
-                <div class="hero-stat"><div class="number">PKR 50M+</div><div>Total Paid</div></div>
-                <div class="hero-stat"><div class="number">99.9%</div><div>Satisfaction</div></div>
-            </div>
-        </div>
-    </section>
+    <section id="homeSection"><div class="hero"><h1>Earn 9% Daily Returns</h1><p>Premium investment plans with guaranteed daily profits. Withdraw anytime.</p><button class="btn btn-primary" id="heroCta">Get Started →</button></div></section>
 
-    <!-- Plans Section -->
     <h2 class="section-title" id="plansTitle"><span>📊 Investment Plans</span></h2>
     <div class="plans-grid" id="plansGrid"></div>
 
-    <!-- Dashboard Section -->
     <div id="dashboardSection" class="dashboard-card">
-        <h2 style="text-align:center;"><i class="fas fa-chart-simple"></i> My Dashboard</h2>
+        <h2 style="text-align:center;">💰 My Dashboard</h2>
         <div class="stats-row">
-            <div class="stat-box"><div class="stat-value" id="walletBalance">PKR 0</div><div>Wallet Balance</div></div>
-            <div class="stat-box"><div class="stat-value" id="totalInvested">PKR 0</div><div>Total Invested</div></div>
-            <div class="stat-box"><div class="stat-value" id="totalEarned">PKR 0</div><div>Total Earned</div></div>
+            <div class="stat-box"><div class="stat-value" id="walletBalance">PKR 0</div><div>Wallet</div></div>
+            <div class="stat-box"><div class="stat-value" id="totalInvested">PKR 0</div><div>Invested</div></div>
+            <div class="stat-box"><div class="stat-value" id="totalEarned">PKR 0</div><div>Earned</div></div>
             <div class="stat-box"><div class="stat-value" id="activePlansCount">0</div><div>Active Plans</div></div>
         </div>
         <div class="action-buttons">
-            <button class="btn btn-primary" id="depositBtn"><i class="fas fa-wallet"></i> Deposit Funds</button>
+            <button class="btn btn-primary" id="depositBtn"><i class="fas fa-wallet"></i> Deposit</button>
             <button class="btn btn-outline" id="withdrawBtn"><i class="fas fa-money-bill-transfer"></i> Withdraw</button>
         </div>
     </div>
 
-    <!-- Transactions Section -->
     <div id="transactionsSection" class="transactions-section">
-        <h2 style="margin-bottom: 20px;"><i class="fas fa-clock-rotate-left"></i> Recent Transactions</h2>
-        <div class="transactions-table">
-            <table id="transactionsTable">
-                <thead>
-                    <tr><th>Date</th><th>Type</th><th>Amount</th><th>Status</th></tr>
-                </thead>
-                <tbody id="transactionsList">
-                    <tr><td colspan="4" style="text-align:center;">No transactions yet</td></tr>
-                </tbody>
-            </table>
-        </div>
+        <h2><i class="fas fa-history"></i> Transactions</h2>
+        <div style="overflow-x: auto;"><table><thead><tr><th>Date</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead><tbody id="transactionsList"><tr><td colspan="4">No transactions</td></tr></tbody></table></div>
     </div>
 
-    <!-- Referral Section -->
     <div id="referralsSection" class="referral-section">
-        <h2><i class="fas fa-user-plus"></i> Referral Program</h2>
-        <p>Invite friends and earn <strong style="color:#FFD966;">5% commission</strong> on their first investment.<br>Your friend gets <strong style="color:#4CAF50;">PKR 10 bonus</strong> on registration!</p>
+        <h2><i class="fas fa-users"></i> Referrals</h2>
+        <p>Invite friends → They get <strong style="color:#4CAF50;">PKR 10 bonus</strong><br>You earn <strong style="color:#FFD966;">5% commission</strong> on their first investment</p>
         <div class="referral-link-box" id="referralLinkDisplay">Loading...</div>
-        <button class="btn btn-primary" id="copyReferralBtn"><i class="fas fa-copy"></i> Copy Link</button>
-        <div style="margin-top: 20px;"><strong>Your Total Commission Earned:</strong> <span id="totalCommission">PKR 0</span></div>
+        <button class="btn btn-primary" id="copyReferralBtn">Copy Link</button>
+        <div style="margin-top:20px;"><strong>Commission Earned:</strong> <span id="totalCommission">PKR 0</span></div>
     </div>
 
-    <div class="footer">
-        <p>© 2026 WA Profit Point — Licensed Investment Platform | 9% Daily Returns | Secure & Trusted</p>
-    </div>
+    <div class="footer"><p>© 2026 WA Profit Point — Secure Investment Platform | 9% Daily Returns</p></div>
 </div>
 
-<div id="globalModal" class="modal-overlay">
-    <div class="modal-content">
-        <h3 id="modalTitle" style="color:#FFD966; margin-bottom:20px;"></h3>
-        <p id="modalMessage" style="margin:15px 0;"></p>
-        <input type="text" id="modalInput" placeholder="" style="display:none;">
-        <div id="modalExtra" style="display:none;"></div>
-        <div style="display:flex; gap:10px; justify-content:center; margin-top:20px;">
-            <button class="btn btn-primary" id="modalConfirmBtn">Confirm</button>
-            <button class="btn btn-outline" id="modalCancelBtn">Cancel</button>
-        </div>
-    </div>
-</div>
+<div id="globalModal" class="modal-overlay"><div class="modal-content"><h3 id="modalTitle"></h3><p id="modalMessage"></p><input type="text" id="modalInput" placeholder=""><div style="display:flex; gap:10px; margin-top:20px;"><button class="btn btn-primary" id="modalConfirmBtn">Confirm</button><button class="btn btn-outline" id="modalCancelBtn">Cancel</button></div></div></div>
 
 <script>
-    // ==================== PROFESSIONAL PLATFORM ====================
-    
-    // Plans Configuration
-    const PLANS = [
-        { id: 1, name: "GOLD PLAN", price: 21615, dailyPercent: 9, daily: 1945.35, days: 60, total: 116721, icon: "fa-crown" },
-        { id: 2, name: "PLATINUM PLAN", price: 33615, dailyPercent: 9, daily: 3025.35, days: 55, total: 166394, icon: "fa-gem" },
-        { id: 3, name: "DIAMOND PLAN", price: 44615, dailyPercent: 9, daily: 4015.35, days: 50, total: 200768, icon: "fa-diamond" },
-        { id: 4, name: "ROYAL PLAN", price: 72615, dailyPercent: 9, daily: 6535.35, days: 40, total: 261414, icon: "fa-crown" }
-    ];
-
+    const API_URL = 'http://localhost:5000/api';
+    let token = localStorage.getItem('token');
     let currentUser = null;
     let selectedPlan = null;
+    let plans = [];
 
-    // Storage Helpers
-    function getUsers() { return JSON.parse(localStorage.getItem('wapro_users')) || []; }
-    function saveUsers(users) { localStorage.setItem('wapro_users', JSON.stringify(users)); }
-    function saveCurrentUser(user) { localStorage.setItem('wapro_current', JSON.stringify(user)); }
-    function loadCurrentUser() { return JSON.parse(localStorage.getItem('wapro_current')); }
-    function generateReferralCode() { return 'WAP' + Math.random().toString(36).substring(2, 10).toUpperCase(); }
-
-    // Toast Notification
     function showToast(msg, isError = false) {
-        const toast = document.createElement('div');
-        toast.className = 'toast';
-        toast.innerHTML = `<i class="fas ${isError ? 'fa-exclamation-triangle' : 'fa-check-circle'}"></i> ${msg}`;
+        const toast = document.createElement('div'); toast.className = 'toast'; toast.innerHTML = msg;
         toast.style.backgroundColor = isError ? '#7F1D1D' : '#1E293B';
         document.body.appendChild(toast);
         setTimeout(() => toast.remove(), 3000);
     }
 
-    // Modal
-    function openModal(title, message, onConfirm, onCancel = null, showInput = false, placeholder = "") {
+    function openModal(title, message, onConfirm, showInput = false, placeholder = "") {
         const modal = document.getElementById('globalModal');
         document.getElementById('modalTitle').innerHTML = title;
         document.getElementById('modalMessage').innerHTML = message;
-        const inputField = document.getElementById('modalInput');
-        if(showInput) { inputField.style.display = 'block'; inputField.placeholder = placeholder; inputField.value = ''; }
-        else inputField.style.display = 'none';
+        const input = document.getElementById('modalInput');
+        if(showInput) { input.style.display = 'block'; input.placeholder = placeholder; input.value = ''; }
+        else input.style.display = 'none';
         modal.classList.add('active');
         const confirmBtn = document.getElementById('modalConfirmBtn');
         const cancelBtn = document.getElementById('modalCancelBtn');
-        const confirmHandler = () => {
-            modal.classList.remove('active');
-            confirmBtn.removeEventListener('click', confirmHandler);
-            cancelBtn.removeEventListener('click', cancelHandler);
-            if(onConfirm) onConfirm(showInput ? inputField.value : null);
-        };
-        const cancelHandler = () => {
-            modal.classList.remove('active');
-            confirmBtn.removeEventListener('click', confirmHandler);
-            cancelBtn.removeEventListener('click', cancelHandler);
-            if(onCancel) onCancel();
-        };
-        confirmBtn.replaceWith(confirmBtn.cloneNode(true));
-        cancelBtn.replaceWith(cancelBtn.cloneNode(true));
-        const newConfirm = document.getElementById('modalConfirmBtn');
-        const newCancel = document.getElementById('modalCancelBtn');
-        newConfirm.addEventListener('click', confirmHandler);
-        newCancel.addEventListener('click', cancelHandler);
+        const confirmHandler = () => { modal.classList.remove('active'); if(onConfirm) onConfirm(showInput ? input.value : null); };
+        confirmBtn.onclick = confirmHandler;
+        cancelBtn.onclick = () => modal.classList.remove('active');
     }
 
-    // Add Transaction
-    function addTransaction(type, amount, status) {
-        if(!currentUser) return;
-        const transaction = {
-            id: Date.now(),
-            date: new Date().toLocaleString(),
-            type: type,
-            amount: amount,
-            status: status
-        };
-        currentUser.transactions.unshift(transaction);
-        if(currentUser.transactions.length > 20) currentUser.transactions.pop();
-        saveCurrentUser(currentUser);
-        const users = getUsers();
-        const idx = users.findIndex(u => u.userId === currentUser.userId);
-        if(idx !== -1) users[idx] = currentUser;
-        saveUsers(users);
-        updateTransactionsUI();
+    async function apiCall(endpoint, method, body = null) {
+        const headers = { 'Content-Type': 'application/json' };
+        if(token) headers['Authorization'] = `Bearer ${token}`;
+        const res = await fetch(`${API_URL}${endpoint}`, { method, headers, body: body ? JSON.stringify(body) : undefined });
+        if(res.status === 401) { logout(); throw new Error('Session expired'); }
+        return res.json();
     }
 
-    function updateTransactionsUI() {
-        const tbody = document.getElementById('transactionsList');
-        if(!currentUser || currentUser.transactions.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">No transactions yet</td></tr>';
-            return;
-        }
-        tbody.innerHTML = currentUser.transactions.map(t => `
-            <tr>
-                <td>${t.date}</td>
-                <td><i class="fas ${t.type === 'Deposit' ? 'fa-arrow-down' : 'fa-arrow-up'}"></i> ${t.type}</td>
-                <td>PKR ${t.amount.toFixed(2)}</td>
-                <td style="color: ${t.status === 'Completed' ? '#4CAF50' : '#FFD966'}">${t.status}</td>
-            </tr>
-        `).join('');
+    async function loadUser() {
+        if(!token) return null;
+        try {
+            const data = await apiCall('/me', 'GET');
+            if(data.user) { currentUser = data.user; updateUI(); return currentUser; }
+        } catch(e) { logout(); }
+        return null;
     }
 
-    function updateDashboardUI() {
-        if(!currentUser) return;
-        document.getElementById('walletBalance').innerHTML = `PKR ${currentUser.wallet.toFixed(2)}`;
-        document.getElementById('totalInvested').innerHTML = `PKR ${currentUser.totalInvested.toFixed(2)}`;
-        document.getElementById('totalEarned').innerHTML = `PKR ${currentUser.totalEarned.toFixed(2)}`;
-        document.getElementById('activePlansCount').innerHTML = currentUser.activePlans.length;
-        document.getElementById('referralLinkDisplay').innerHTML = `https://waprofits.com/ref/${currentUser.referralCode}`;
-        document.getElementById('totalCommission').innerHTML = `PKR ${currentUser.totalCommission.toFixed(2)}`;
-        updateTransactionsUI();
+    async function loadPlans() {
+        const data = await apiCall('/plans', 'GET');
+        plans = data;
+        renderPlans();
     }
 
-    // Deposit
-    function depositFunds() {
-        if(!currentUser) { openModal('Login Required', 'Please login first', null); return; }
-        openModal('Deposit Funds', 'Enter amount (Min PKR 100):', (amount) => {
-            let amt = parseFloat(amount);
-            if(isNaN(amt) || amt < 100) { showToast('Minimum deposit PKR 100', true); return; }
-            currentUser.wallet += amt;
-            addTransaction('Deposit', amt, 'Completed');
-            saveCurrentUser(currentUser);
-            const users = getUsers();
-            const idx = users.findIndex(u => u.userId === currentUser.userId);
-            if(idx !== -1) users[idx] = currentUser;
-            saveUsers(users);
-            updateDashboardUI();
-            showToast(`✅ PKR ${amt} deposited successfully!`);
-        }, null, true, "Enter amount");
-    }
-
-    // Withdraw
-    function withdrawFunds() {
-        if(!currentUser) { openModal('Login Required', 'Please login first', null); return; }
-        if(currentUser.wallet < 100) { openModal('Withdrawal Failed', `Minimum withdrawal PKR 100. Balance: PKR ${currentUser.wallet.toFixed(2)}`, null); return; }
-        openModal('Withdraw Funds', `Balance: PKR ${currentUser.wallet.toFixed(2)}<br>Enter amount:`, (amount) => {
-            let amt = parseFloat(amount);
-            if(isNaN(amt) || amt < 100 || amt > currentUser.wallet) { showToast('Invalid amount', true); return; }
-            currentUser.wallet -= amt;
-            addTransaction('Withdraw', amt, 'Pending');
-            saveCurrentUser(currentUser);
-            const users = getUsers();
-            const idx = users.findIndex(u => u.userId === currentUser.userId);
-            if(idx !== -1) users[idx] = currentUser;
-            saveUsers(users);
-            updateDashboardUI();
-            openModal('Withdrawal Requested', `PKR ${amt} will be processed within 24 hours.`, null);
-        }, null, true, "Enter amount");
-    }
-
-    // Invest
-    function investInPlan() {
-        if(!currentUser) { openModal('Login Required', 'Please login to invest', null); return; }
-        if(!selectedPlan) { openModal('No Plan Selected', 'Please click on any plan card to select it first.', null); return; }
-        if(currentUser.wallet < selectedPlan.price) {
-            openModal('Insufficient Balance', `Need PKR ${selectedPlan.price}. <button class="btn btn-primary" id="depositNowBtn">Deposit Now</button>`, null);
-            setTimeout(() => {
-                const btn = document.getElementById('depositNowBtn');
-                if(btn) btn.onclick = () => { depositFunds(); document.getElementById('globalModal').classList.remove('active'); };
-            }, 100);
-            return;
-        }
-        openModal('Confirm Investment', `Plan: ${selectedPlan.name}<br>Amount: PKR ${selectedPlan.price}<br>Daily: PKR ${selectedPlan.daily}<br>Duration: ${selectedPlan.days} days<br>Total: PKR ${selectedPlan.total}`, () => {
-            currentUser.wallet -= selectedPlan.price;
-            currentUser.totalInvested += selectedPlan.price;
-            const newPlan = {
-                id: Date.now(),
-                name: selectedPlan.name,
-                amount: selectedPlan.price,
-                dailyReturn: selectedPlan.daily,
-                daysLeft: selectedPlan.days,
-                totalDays: selectedPlan.days
-            };
-            currentUser.activePlans.push(newPlan);
-            addTransaction('Investment', selectedPlan.price, 'Completed');
-            
-            // Referral Commission
-            if(currentUser.referredBy && !currentUser.referrerBonusClaimed) {
-                const users = getUsers();
-                const referrer = users.find(u => u.referralCode === currentUser.referredBy);
-                if(referrer) {
-                    const commission = selectedPlan.price * 0.05;
-                    referrer.wallet += commission;
-                    referrer.totalEarned += commission;
-                    referrer.totalCommission += commission;
-                    const idx = users.findIndex(u => u.userId === referrer.userId);
-                    if(idx !== -1) users[idx] = referrer;
-                    saveUsers(users);
-                    showToast(`🎉 Referrer earned PKR ${commission.toFixed(2)} commission!`);
-                    currentUser.referrerBonusClaimed = true;
-                }
-            }
-            
-            saveCurrentUser(currentUser);
-            const users = getUsers();
-            const idx = users.findIndex(u => u.userId === currentUser.userId);
-            if(idx !== -1) users[idx] = currentUser;
-            saveUsers(users);
-            updateDashboardUI();
-            showToast(`✅ Invested in ${selectedPlan.name}!`);
-            selectedPlan = null;
-            renderPlans();
-        });
-    }
-
-    // Daily Earnings
-    function processDailyEarnings() {
-        if(!currentUser) return;
-        let updated = false;
-        for(let plan of currentUser.activePlans) {
-            if(plan.daysLeft > 0) {
-                currentUser.wallet += plan.dailyReturn;
-                currentUser.totalEarned += plan.dailyReturn;
-                plan.daysLeft--;
-                updated = true;
-            }
-        }
-        if(updated) {
-            currentUser.activePlans = currentUser.activePlans.filter(p => p.daysLeft > 0);
-            saveCurrentUser(currentUser);
-            const users = getUsers();
-            const idx = users.findIndex(u => u.userId === currentUser.userId);
-            if(idx !== -1) users[idx] = currentUser;
-            saveUsers(users);
-            updateDashboardUI();
-            showToast(`📈 Daily profit credited!`, false);
-        }
-    }
-
-    // Render Plans
     function renderPlans() {
         const grid = document.getElementById('plansGrid');
-        grid.innerHTML = PLANS.map(plan => `
+        grid.innerHTML = plans.map(plan => `
             <div class="plan-card" data-plan-id="${plan.id}">
-                <div class="plan-icon"><i class="fas ${plan.icon}"></i></div>
                 <h3>${plan.name}</h3>
                 <div class="plan-price">PKR ${plan.price.toLocaleString()}</div>
                 <div class="plan-daily">📈 9% Daily: PKR ${plan.daily.toFixed(2)}</div>
-                <div class="plan-duration">⏱️ ${plan.days} Days</div>
-                <div class="plan-total">💰 Total: PKR ${plan.total.toLocaleString()}</div>
-                <button class="btn btn-primary select-plan-btn" data-plan='${JSON.stringify(plan)}'>Select Plan</button>
+                <div>⏱️ ${plan.days} Days</div>
+                <div class="plan-total" style="margin:15px 0;">💰 Total: PKR ${plan.total.toLocaleString()}</div>
+                <button class="btn btn-primary select-plan" data-plan='${JSON.stringify(plan)}'>Select Plan</button>
             </div>
         `).join('');
-        
-        document.querySelectorAll('.select-plan-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
+        document.querySelectorAll('.select-plan').forEach(btn => {
+            btn.onclick = (e) => {
                 e.stopPropagation();
-                const planData = JSON.parse(btn.getAttribute('data-plan'));
-                selectedPlan = planData;
-                document.querySelectorAll('.plan-card').forEach(card => card.classList.remove('selected'));
+                selectedPlan = JSON.parse(btn.getAttribute('data-plan'));
+                document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('selected'));
                 btn.closest('.plan-card').classList.add('selected');
-                showToast(`✅ ${planData.name} selected! Click "Invest Now" below.`);
-            });
+                showToast(`✅ ${selectedPlan.name} selected! Click "Invest Now" below.`);
+            };
         });
-        
-        if(!document.getElementById('globalInvestBtn')) {
-            const investDiv = document.createElement('div');
-            investDiv.style.textAlign = 'center';
-            investDiv.style.margin = '30px 0';
-            investDiv.innerHTML = '<button id="globalInvestBtn" class="btn btn-primary" style="padding: 16px 50px; font-size: 18px;"><i class="fas fa-hand-holding-usd"></i> Invest Now (Selected Plan)</button>';
-            grid.parentNode.insertBefore(investDiv, grid.nextSibling);
-            document.getElementById('globalInvestBtn').addEventListener('click', investInPlan);
+        if(!document.getElementById('investBtn')) {
+            const div = document.createElement('div'); div.style.textAlign = 'center'; div.style.margin = '30px 0';
+            div.innerHTML = '<button id="investBtn" class="btn btn-primary" style="padding:16px 50px; font-size:18px;"><i class="fas fa-hand-holding-usd"></i> Invest Now (Selected Plan)</button>';
+            grid.parentNode.insertBefore(div, grid.nextSibling);
+            document.getElementById('investBtn').onclick = async () => {
+                if(!currentUser) { showToast('Please login first', true); return; }
+                if(!selectedPlan) { showToast('Select a plan first', true); return; }
+                const data = await apiCall('/invest', 'POST', { planId: selectedPlan.id });
+                if(data.error) showToast(data.error, true);
+                else { showToast(`✅ Invested in ${selectedPlan.name}!`); await loadUser(); }
+            };
         }
     }
 
-    // Auth
-    function registerUser(name, email, refCode) {
-        const users = getUsers();
-        if(users.find(u => u.email === email)) { showToast('Email already exists', true); return false; }
-        let referrerUser = refCode ? users.find(u => u.referralCode === refCode) : null;
-        const newUser = {
-            userId: Date.now(),
-            name: name,
-            email: email,
-            wallet: referrerUser ? 10 : 0,
-            totalInvested: 0,
-            totalEarned: 0,
-            totalCommission: 0,
-            activePlans: [],
-            transactions: [],
-            referralCode: generateReferralCode(),
-            referredBy: referrerUser ? referrerUser.referralCode : null,
-            referrerBonusClaimed: false
-        };
-        users.push(newUser);
-        saveUsers(users);
-        currentUser = newUser;
-        saveCurrentUser(currentUser);
-        updateDashboardUI();
-        renderAuthButtons();
-        renderPlans();
-        showToast(`Welcome ${name}! ${referrerUser ? 'You got PKR 10 bonus!' : ''}`);
-        return true;
+    function updateUI() {
+        if(!currentUser) return;
+        document.getElementById('walletBalance').innerHTML = `PKR ${currentUser.wallet?.toFixed(2) || 0}`;
+        document.getElementById('totalInvested').innerHTML = `PKR ${currentUser.totalInvested?.toFixed(2) || 0}`;
+        document.getElementById('totalEarned').innerHTML = `PKR ${currentUser.totalEarned?.toFixed(2) || 0}`;
+        document.getElementById('activePlansCount').innerHTML = currentUser.activePlans?.length || 0;
+        document.getElementById('referralLinkDisplay').innerHTML = `https://waprofits.com/ref/${currentUser.referralCode}`;
+        document.getElementById('totalCommission').innerHTML = `PKR ${currentUser.totalCommission?.toFixed(2) || 0}`;
+        const tbody = document.getElementById('transactionsList');
+        if(!currentUser.transactions || currentUser.transactions.length === 0) tbody.innerHTML = '<tr><td colspan="4">No transactions</td></tr>';
+        else tbody.innerHTML = currentUser.transactions.slice(0,10).map(t => `<tr><td>${new Date(t.createdAt).toLocaleString()}</td><td>${t.type}</td><td>PKR ${t.amount?.toFixed(2)}</td><td>${t.status}</td></tr>`).join('');
     }
 
-    function loginUser(email) {
-        const users = getUsers();
-        const user = users.find(u => u.email === email);
-        if(!user) { showToast('Email not found', true); return false; }
-        currentUser = user;
-        saveCurrentUser(currentUser);
-        updateDashboardUI();
-        renderAuthButtons();
-        renderPlans();
-        showToast(`Welcome back ${user.name}!`);
-        return true;
-    }
+    async function deposit() { openModal('Deposit Funds', 'Enter amount (Min PKR 100):', async (amt) => { let a = parseFloat(amt); if(a<100) showToast('Min PKR 100', true); else { const data = await apiCall('/deposit', 'POST', { amount: a }); if(data.error) showToast(data.error, true); else { showToast(`✅ PKR ${a} deposited`); await loadUser(); } } }, true, 'Amount'); }
+    async function withdraw() { openModal('Withdraw Funds', `Balance: PKR ${currentUser?.wallet?.toFixed(2)}<br>Enter amount (Min 100):`, async (amt) => { let a = parseFloat(amt); if(a<100 || a>currentUser?.wallet) showToast('Invalid amount', true); else { const data = await apiCall('/withdraw', 'POST', { amount: a }); if(data.error) showToast(data.error, true); else { showToast(`✅ Withdrawal request sent`); await loadUser(); } } }, true, 'Amount'); }
 
-    function logout() {
-        currentUser = null;
-        localStorage.removeItem('wapro_current');
-        selectedPlan = null;
-        renderAuthButtons();
-        updateDashboardUI();
-        renderPlans();
-        showToast('Logged out successfully.');
+    async function register() {
+        openModal('Register', '<input id="regName" placeholder="Full Name"><br><input id="regEmail" placeholder="Email"><br><input id="regPassword" type="password" placeholder="Password (min 6 chars)"><br><input id="regRef" placeholder="Referral Code (optional)">', async () => {
+            const name = document.getElementById('regName').value, email = document.getElementById('regEmail').value, password = document.getElementById('regPassword').value, ref = document.getElementById('regRef').value;
+            if(!name || !email || !password) showToast('All fields required', true);
+            else { const res = await fetch(`${API_URL}/register`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, email, password, referralCode: ref }) }); const data = await res.json(); if(data.error) showToast(data.error, true); else { token = data.token; localStorage.setItem('token', token); await loadUser(); showToast(`Welcome ${name}!`); } }
+        });
     }
+    async function login() {
+        openModal('Login', '<input id="loginEmail" placeholder="Email"><br><input id="loginPassword" type="password" placeholder="Password">', async () => {
+            const email = document.getElementById('loginEmail').value, password = document.getElementById('loginPassword').value;
+            const res = await fetch(`${API_URL}/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) });
+            const data = await res.json();
+            if(data.error) showToast(data.error, true);
+            else { token = data.token; localStorage.setItem('token', token); await loadUser(); showToast(`Welcome back ${data.user.name}!`); }
+        });
+    }
+    function logout() { token = null; localStorage.removeItem('token'); currentUser = null; document.getElementById('auth-buttons').style.display = 'flex'; updateUI(); showToast('Logged out'); }
 
     function renderAuthButtons() {
-        const loginBtn = document.getElementById('loginBtn');
-        const registerBtn = document.getElementById('registerBtn');
-        const logoutBtn = document.getElementById('logoutBtn');
-        if(currentUser) {
-            loginBtn.style.display = 'none';
-            registerBtn.style.display = 'none';
-            logoutBtn.style.display = 'inline-block';
-        } else {
-            loginBtn.style.display = 'inline-block';
-            registerBtn.style.display = 'inline-block';
-            logoutBtn.style.display = 'none';
-        }
+        const loginBtn = document.getElementById('loginBtn'), registerBtn = document.getElementById('registerBtn'), logoutBtn = document.getElementById('logoutBtn');
+        if(currentUser) { loginBtn.style.display = 'none'; registerBtn.style.display = 'none'; logoutBtn.style.display = 'inline-block'; }
+        else { loginBtn.style.display = 'inline-block'; registerBtn.style.display = 'inline-block'; logoutBtn.style.display = 'none'; }
     }
 
-    // Navigation
-    function initNavigation() {
-        document.querySelectorAll('[data-nav]').forEach(link => {
-            link.addEventListener('click', (e) => {
-                const id = link.getAttribute('data-nav');
-                document.querySelectorAll('[data-nav]').forEach(l => l.classList.remove('active'));
-                link.classList.add('active');
-                if(id === 'home') document.getElementById('homeSection').scrollIntoView({behavior:'smooth'});
-                if(id === 'plans') document.getElementById('plansTitle').scrollIntoView({behavior:'smooth'});
-                if(id === 'dashboard') document.getElementById('dashboardSection').scrollIntoView({behavior:'smooth'});
-                if(id === 'transactions') document.getElementById('transactionsSection').scrollIntoView({behavior:'smooth'});
-                if(id === 'referrals') document.getElementById('referralsSection').scrollIntoView({behavior:'smooth'});
-            });
-        });
-    }
-
-    // Initialize
-    function init() {
-        if(!localStorage.getItem('wapro_users')) {
-            const demoUser = {
-                userId: 1, name: 'Demo User', email: 'demo@waprofits.com', wallet: 25000,
-                totalInvested: 21615, totalEarned: 38907, totalCommission: 0,
-                activePlans: [{ id: 100, name: 'GOLD PLAN', amount: 21615, dailyReturn: 1945.35, daysLeft: 58, totalDays: 60 }],
-                transactions: [{ id: 1, date: new Date().toLocaleString(), type: 'Deposit', amount: 25000, status: 'Completed' }],
-                referralCode: 'WADEMO123', referredBy: null, referrerBonusClaimed: false
-            };
-            saveUsers([demoUser]);
-        }
-        currentUser = loadCurrentUser();
-        if(currentUser) {
-            const fresh = getUsers().find(u => u.userId === currentUser.userId);
-            if(fresh) currentUser = fresh;
-            saveCurrentUser(currentUser);
-        }
-        updateDashboardUI();
-        renderAuthButtons();
-        renderPlans();
-        initNavigation();
-        
-        setInterval(() => { if(currentUser) processDailyEarnings(); }, 15000);
-        setInterval(() => { if(currentUser) updateDashboardUI(); }, 1000);
-        
-        document.getElementById('depositBtn').addEventListener('click', depositFunds);
-        document.getElementById('withdrawBtn').addEventListener('click', withdrawFunds);
-        document.getElementById('heroCta').addEventListener('click', () => document.getElementById('plansTitle').scrollIntoView({behavior:'smooth'}));
-        document.getElementById('copyReferralBtn').addEventListener('click', () => {
-            if(currentUser) {
-                navigator.clipboard.writeText(`https://waprofits.com/ref/${currentUser.referralCode}`);
-                showToast('Referral link copied!');
-            } else showToast('Login first', true);
-        });
-        document.getElementById('loginBtn').addEventListener('click', () => {
-            openModal('Login', 'Enter email:', (email) => { if(email) loginUser(email); }, null, true, 'Email address');
-        });
-        document.getElementById('registerBtn').addEventListener('click', () => {
-            openModal('Register', 'Name:<br><input id="regName" style="width:100%; padding:10px; margin:10px 0;"><br>Email:<br><input id="regEmail" style="width:100%; padding:10px; margin:10px 0;"><br>Referral Code (optional):<br><input id="refCode" style="width:100%; padding:10px;">', () => {
-                const name = document.getElementById('regName')?.value;
-                const email = document.getElementById('regEmail')?.value;
-                const ref = document.getElementById('refCode')?.value;
-                if(name && email) registerUser(name, email, ref || null);
-                else showToast('Name and email required', true);
-            });
-        });
-        document.getElementById('logoutBtn').addEventListener('click', logout);
-    }
-    
+    async function init() { await loadPlans(); await loadUser(); renderAuthButtons(); document.getElementById('depositBtn').onclick = deposit; document.getElementById('withdrawBtn').onclick = withdraw; document.getElementById('copyReferralBtn').onclick = () => { if(currentUser) { navigator.clipboard.writeText(`https://waprofits.com/ref/${currentUser.referralCode}`); showToast('Copied!'); } else showToast('Login first', true); }; document.getElementById('loginBtn').onclick = login; document.getElementById('registerBtn').onclick = register; document.getElementById('logoutBtn').onclick = logout; document.getElementById('heroCta').onclick = () => document.getElementById('plansTitle').scrollIntoView({behavior:'smooth'}); document.querySelectorAll('[data-nav]').forEach(link => { link.onclick = () => { const id = link.getAttribute('data-nav'); document.getElementById(id === 'home' ? 'homeSection' : id === 'plans' ? 'plansTitle' : id + 'Section')?.scrollIntoView({behavior:'smooth'}); }; }); }
     init();
 </script>
 </body>
